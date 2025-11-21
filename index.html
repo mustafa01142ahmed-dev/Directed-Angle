@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الزاوية الموجهة في دقيقة | Directed Angles</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <i class="fa-solid fa-compass-drafting"></i>
+                <h1>الرياضيات<span>.تفاعلي</span></h1>
+            </div>
+            <nav>
+                <a href="#simulator" class="active">المحاكي</a>
+                <a href="#concepts">المفاهيم</a>
+                <a href="#quiz">اختبر نفسك</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-text">
+                    <span class="badge">مفهوم رياضي</span>
+                    <h2>الزاوية الموجهة في دقيقة</h2>
+                    <p>استكشف مفهوم الزاوية الموجهة، الوضع القياسي، والأرباع من خلال محاكي تفاعلي بسيط.</p>
+                    <a href="#simulator" class="btn btn-primary">جرب المحاكي الآن <i
+                            class="fa-solid fa-arrow-down"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <section id="simulator" class="simulator-section">
+            <div class="container">
+                <div class="simulator-container">
+                    <div class="canvas-wrapper">
+                        <canvas id="angleCanvas" width="400" height="400"></canvas>
+                        <div class="controls-overlay">
+                            <div class="angle-display">
+                                <span id="angleValue">0°</span>
+                                <span id="quadrantLabel">محور السينات</span>
+                            </div>
+                            <div class="toggle-group">
+                                <button class="toggle-btn active" id="posModeBtn" onclick="setMode('positive')">قياس
+                                    موجب (+)</button>
+                                <button class="toggle-btn" id="negModeBtn" onclick="setMode('negative')">قياس سالب
+                                    (-)</button>
+                            </div>
+                        </div>
+                        <div class="instruction-overlay">
+                            <i class="fa-solid fa-hand-pointer"></i>
+                            <span>حرك الضلع النهائي</span>
+                        </div>
+                    </div>
+                    <div class="simulator-info">
+                        <div class="info-card" id="infoCard">
+                            <h3>ماذا يحدث؟</h3>
+                            <p>الزاوية في <span class="highlight">الوضع القياسي</span> لأن رأسها على نقطة الأصل (0,0)
+                                وضلعها الابتدائي على محور السينات الموجب.</p>
+                            <ul class="stats-list">
+                                <li><strong>الضلع الابتدائي:</strong> ثابت (أزرق)</li>
+                                <li><strong>الضلع النهائي:</strong> متحرك (أحمر)</li>
+                                <li><strong>اتجاه الدوران:</strong> <span id="directionText">عكس عقارب الساعة</span>
+                                </li>
+                            </ul>
+
+                            <div class="coterminal-box">
+                                <h4>الزوايا المتكافئة</h4>
+                                <p>أضف أو اطرح 360 درجة:</p>
+                                <div class="math-display" id="coterminalCalc">
+                                    0° - 360° = -360°
+                                </div>
+                            </div>
+
+                            <div class="advanced-calc-tool">
+                                <h4>حاسبة الزوايا الشاملة</h4>
+                                <p>أدخل أي زاوية لمعرفة تفاصيلها:</p>
+                                <div class="input-group">
+                                    <input type="number" id="calcInput" placeholder="أدخل الزاوية (مثلاً 750)">
+                                    <button id="calcBtn" class="btn btn-primary">احسب</button>
+                                </div>
+                                <div id="calcResult" class="calc-result hidden">
+                                    <div class="result-item">
+                                        <span class="label">الربع:</span>
+                                        <span class="value" id="resQuad">-</span>
+                                    </div>
+                                    <div class="result-item">
+                                        <span class="label">عدد الدورات:</span>
+                                        <span class="value" id="resRotations">-</span>
+                                    </div>
+                                    <div class="result-item">
+                                        <span class="label">الزاوية المكافئة (أصغر قياس
+                                            موجب):</span>
+                                        <span class="value" id="resCoterm">-</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </section>
+
+        <section id="concepts" class="concepts-section">
+            <div class="container">
+                <div class="section-title">
+                    <h3>مفاهيم أساسية</h3>
+                    <p>كل ما تحتاج معرفته عن الزاوية الموجهة</p>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="concept-card blue">
+                        <div class="icon"><i class="fa-solid fa-arrows-to-dot"></i>
+                        </div>
+                        <h4>الوضع القياسي</h4>
+                        <p>تكون الزاوية في الوضع القياسي إذا تحقق شرطان:</p>
+                        <ul>
+                            <li>رأسها يقع على نقطة الأصل (0,0).</li>
+                            <li>ضلعها الابتدائي ينطبق على محور السينات الموجب.</li>
+                        </ul>
+                    </div>
+
+                    <div class="concept-card green">
+                        <div class="icon"><i class="fa-solid fa-rotate-left"></i></div>
+                        <h4>الإشارة والقياس</h4>
+                        <ul>
+                            <li><strong>موجب (+):</strong> الدوران عكس عقارب الساعة.
+                            </li>
+                            <li><strong>سالب (-):</strong> الدوران مع عقارب الساعة.</li>
+                        </ul>
+                    </div>
+
+                    <div class="concept-card orange">
+                        <div class="icon"><i class="fa-solid fa-layer-group"></i></div>
+                        <h4>الأرباع</h4>
+                        <ul>
+                            <li><strong>الربع الأول:</strong> 0° < θ < 90°</li>
+                            <li><strong>الربع الثاني:</strong> 90° < θ < 180°</li>
+                            <li><strong>الربع الثالث:</strong> 180° < θ < 270°</li>
+                            <li><strong>الربع الرابع:</strong> 270° < θ < 360°</li>
+                        </ul>
+                    </div>
+
+                    <div class="concept-card yellow">
+                        <div class="icon"><i class="fa-solid fa-circle-notch"></i></div>
+                        <h4>الزوايا المتكافئة</h4>
+                        <p>هي زوايا لها نفس الضلع الابتدائي والنهائي.</p>
+                        <p class="formula">القانون: θ ± 360°n</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz" class="quiz-section">
+            <div class="container">
+                <div class="section-title">
+                    <h3>اختبر نفسك</h3>
+                    <p>تحدَّ معلوماتك في الزوايا الموجهة</p>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-card" id="quizCard">
+                        <div class="question-box">
+                            <h4 id="questionText">جاري تحميل السؤال...</h4>
+                            <div class="options-grid" id="optionsGrid">
+                                <!-- Options will be injected here -->
+                            </div>
+                        </div>
+                        <div class="quiz-controls">
+                            <button id="nextQuestionBtn" class="btn btn-primary hidden">السؤال التالي</button>
+                            <div id="scoreDisplay" class="score-display">النتيجة: <span id="scoreValue">0</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>تم التطوير بواسطة Mustafa Helmy &copy; 2025</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
